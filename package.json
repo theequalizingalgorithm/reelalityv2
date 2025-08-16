@@ -1,0 +1,23 @@
+{
+  "name": "reelality",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:migrate": "prisma migrate deploy --schema packages/db/prisma/schema.prisma",
+    "db:push": "prisma db push --schema packages/db/prisma/schema.prisma",
+    "db:seed": "node packages/db/seed.js",
+    "dev:backend": "npm --prefix apps/backend run dev",
+    "dev:admin": "npm --prefix apps/admin run dev",
+    "dev:creator": "npm --prefix apps/creator run dev",
+    "dev:mobile": "npm --prefix apps/mobile run start"
+  },
+  "devDependencies": {
+    "prisma": "5.13.0"
+  },
+  "dependencies": {
+    "@prisma/client": "5.13.0"
+  }
+}
